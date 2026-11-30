@@ -11,17 +11,25 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         {/* Logo & Brand */}
         <a href="#" className="flex items-center gap-3 group">
-          <img
-            src="/askep-anak.webp"
-            alt="Askep Anak Logo"
-            className="h-10 w-10 rounded-lg object-contain group-hover:scale-105 transition-transform duration-300"
-          />
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/akper.png"
+              alt="Logo Akper Berkala Widya Husada"
+              className="h-10 w-10 rounded-lg object-contain group-hover:scale-105 transition-transform duration-300"
+            />
+            <div className="h-6 w-[1px] bg-gray-200" aria-hidden="true" />
+            <img
+              src="/askep-anak.webp"
+              alt="Askep Anak Logo"
+              className="h-10 w-10 rounded-lg object-contain group-hover:scale-105 transition-transform duration-300"
+            />
+          </div>
           <div className="flex flex-col">
             <span className="text-gray-900 font-bold text-lg leading-tight tracking-tight">
               Askep Anak
             </span>
             <span className="text-[10px] text-gray-500 font-medium tracking-widest uppercase">
-              Professional Care
+              Akper Berkala Widya Husada
             </span>
           </div>
         </a>
@@ -61,7 +69,9 @@ export default function Navbar() {
             className="hidden md:flex bg-[#2a9d8f] hover:bg-[#218276] text-white font-semibold text-sm px-6 py-2.5 rounded-lg transition-all duration-300 shadow-sm shadow-teal-900/10 items-center gap-2 group"
           >
             Mulai Pengkajian
-            <span className="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+            <span className="group-hover:translate-x-0.5 transition-transform">
+              &rarr;
+            </span>
           </a>
 
           {/* Mobile Menu Button */}
@@ -70,7 +80,11 @@ export default function Navbar() {
             className="md:hidden text-gray-600 hover:text-gray-900 transition"
             aria-label="Toggle Menu"
           >
-            {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {isMobileMenuOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
           </button>
         </div>
       </div>

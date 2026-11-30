@@ -102,7 +102,8 @@ export default function DiagnosaResult() {
           Belum Ada Diagnosa Keperawatan Tersimpan
         </h2>
         <p className="text-sm text-slate-500 mt-1 mb-6">
-          Silakan isi formulir Diagnosa Keperawatan terlebih dahulu untuk melihat pratinjau cetak atau mengirim via WhatsApp.
+          Silakan isi formulir Diagnosa Keperawatan terlebih dahulu untuk
+          melihat pratinjau cetak atau mengirim via WhatsApp.
         </p>
         <Link
           href="/diagnosa"
@@ -253,7 +254,9 @@ export default function DiagnosaResult() {
                     {formatTanggalSingkat(row.tglDitemukan)}
                   </td>
                   <td className="border border-slate-800 px-3 py-3 text-center whitespace-nowrap">
-                    {row.tglTeratasi ? formatTanggalSingkat(row.tglTeratasi) : "-"}
+                    {row.tglTeratasi
+                      ? formatTanggalSingkat(row.tglTeratasi)
+                      : "-"}
                   </td>
                   <td className="border border-slate-800 px-3 py-3 text-center">
                     <div className="h-8" />
@@ -267,9 +270,25 @@ export default function DiagnosaResult() {
           </table>
         </div>
 
-        {/* Blok Tanda Tangan Mahasiswa */}
+        {/* Blok Hak Cipta & Tanda Tangan Mahasiswa */}
         {mahasiswa?.isMahasiswa && (
-          <div className="mt-10 flex justify-end">
+          <div className="mt-10 flex justify-between items-end">
+            {/* Bagian Kiri: Logo & Hak Cipta */}
+            <div className="flex items-center gap-3 text-xs text-slate-600">
+              <img
+                src="/akper.png"
+                alt="Logo Akper Berkala Widya Husada"
+                className="w-12 h-12 object-contain shrink-0"
+              />
+              <div>
+                <p className="font-semibold text-slate-800">
+                  &copy; {new Date().getFullYear()} Hak Cipta
+                </p>
+                <p>Akper Berkala Widya Husada</p>
+              </div>
+            </div>
+
+            {/* Bagian Kanan: Tanda Tangan Mahasiswa */}
             <div className="w-64 text-center text-sm">
               <p>
                 {mahasiswa.ruang || "Ruang Perawatan"},{" "}

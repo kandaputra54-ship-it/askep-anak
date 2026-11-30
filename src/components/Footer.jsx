@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin, Clock, Plus,Globe} from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Plus, Globe } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -10,19 +10,33 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12">
           <div className="md:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
-              <img
-                src="/askep-anak.webp"
-                alt="Askep Anak Logo"
-                className="h-11 w-11 rounded-xl bg-white/95 p-1 object-contain shadow-sm"
-              />
+              <div className="flex items-center gap-2">
+                <img
+                  src="/akper.png"
+                  alt="Logo Akper Berkala Widya Husada"
+                  className="h-11 w-11 rounded-xl bg-white/95 p-1 object-contain shadow-sm"
+                />
+                <img
+                  src="/askep-anak.webp"
+                  alt="Askep Anak Logo"
+                  className="h-11 w-11 rounded-xl bg-white/95 p-1 object-contain shadow-sm"
+                />
+              </div>
               <h3 className="text-base font-extrabold tracking-tight leading-snug">
-                ASUHAN<br />
-                KEPERAWATAN<br />
+                ASUHAN
+                <br />
+                KEPERAWATAN
+                <br />
                 ANAK
               </h3>
             </div>
             <p className="text-xs text-teal-100/70 leading-relaxed max-w-sm">
-              Layanan informasi dan pengkajian keperawatan anak oleh tenaga perawat profesional. Kami hadir untuk membantu keluarga mengenal kesehatan si kecil lebih dini.
+              Layanan informasi dan pengkajian keperawatan anak oleh tenaga
+              perawat profesional. Kami hadir untuk membantu keluarga mengenal
+              kesehatan si kecil lebih dini.
+            </p>
+            <p className="text-xs font-medium text-teal-100/90">
+              &copy; 2026 Akper Berkala Widya Husada
             </p>
           </div>
 
@@ -151,7 +165,7 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4 text-center md:text-left">
             <p>© 2026 Asuhan Keperawatan Anak. Hak Cipta Dilindungi.</p>
             <span className="hidden md:block text-teal-700">|</span>
-            <p className="text-teal-200/80 font-medium">AKPER BWH 2026</p>
+            <p className="text-teal-200/80 font-medium">AKPER Berkala Widya Husada 2026</p>
           </div>
           <div className="flex gap-6">
             <a href="#" className="hover:text-white transition">

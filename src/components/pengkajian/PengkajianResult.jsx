@@ -93,7 +93,8 @@ export default function PengkajianResult() {
           Belum Ada Data Pengkajian Tersimpan
         </h2>
         <p className="text-sm text-slate-500 mt-1 mb-6">
-          Silakan isi formulir Pengkajian Anak terlebih dahulu untuk melihat pratinjau dokumen cetak atau mengirim via WhatsApp.
+          Silakan isi formulir Pengkajian Anak terlebih dahulu untuk melihat
+          pratinjau dokumen cetak atau mengirim via WhatsApp.
         </p>
         <Link
           href="/pengkajian"
@@ -154,11 +155,23 @@ export default function PengkajianResult() {
 
       {/* Area Lembar Dokumen Resmi */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 sm:p-10 print:border-none print:shadow-none print:p-0 text-slate-900 text-xs sm:text-sm space-y-6">
-        {/* Judul Dokumen */}
-        <div className="text-center border-b-2 border-slate-800 pb-3">
-          <h1 className="text-lg sm:text-xl font-bold uppercase tracking-wide">
-            ASUHAN KEPERAWATAN ANAK
-          </h1>
+        {/* Kop / Judul Dokumen */}
+        <div className="flex items-center justify-between border-b-2 border-slate-800 pb-4 gap-4">
+          <img
+            src="/akper.png"
+            alt="Logo Akper Berkala Widya Husada"
+            className="w-14 h-14 sm:w-16 sm:h-16 object-contain shrink-0"
+          />
+          <div className="text-center flex-1">
+            <p className="text-xs sm:text-sm font-semibold text-slate-600 uppercase tracking-wider">
+              Akper Berkala Widya Husada
+            </p>
+            <h1 className="text-lg sm:text-xl font-bold uppercase tracking-wide mt-0.5">
+              ASUHAN KEPERAWATAN ANAK
+            </h1>
+          </div>
+          {/* Spacer kosong di kanan agar judul tetap presisi di tengah */}
+          <div className="w-14 sm:w-16 shrink-0 hidden sm:block" />
         </div>
 
         {/* Header Administrasi */}
@@ -166,7 +179,8 @@ export default function PengkajianResult() {
           <div className="space-y-1">
             <p>
               <span className="font-semibold">Tanggal Pengkajian / Jam :</span>{" "}
-              {formatTanggalIndo(form.tglPengkajian)} / {form.jamPengkajian || "-"}
+              {formatTanggalIndo(form.tglPengkajian)} /{" "}
+              {form.jamPengkajian || "-"}
             </p>
             <p>
               <span className="font-semibold">Tanggal Masuk RS :</span>{" "}
@@ -215,14 +229,24 @@ export default function PengkajianResult() {
             </div>
 
             <div className="pl-3 space-y-2">
-              <p className="font-semibold">b. Identitas Orang Tua / Wali (inisial)</p>
+              <p className="font-semibold">
+                b. Identitas Orang Tua / Wali (inisial)
+              </p>
               <table className="w-full border-collapse border border-slate-800 text-xs">
                 <thead>
                   <tr className="bg-slate-100">
-                    <th className="border border-slate-800 p-1.5 text-left">Keterangan</th>
-                    <th className="border border-slate-800 p-1.5 text-left">Ibu</th>
-                    <th className="border border-slate-800 p-1.5 text-left">Ayah</th>
-                    <th className="border border-slate-800 p-1.5 text-left">Wali</th>
+                    <th className="border border-slate-800 p-1.5 text-left">
+                      Keterangan
+                    </th>
+                    <th className="border border-slate-800 p-1.5 text-left">
+                      Ibu
+                    </th>
+                    <th className="border border-slate-800 p-1.5 text-left">
+                      Ayah
+                    </th>
+                    <th className="border border-slate-800 p-1.5 text-left">
+                      Wali
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -273,27 +297,58 @@ export default function PengkajianResult() {
               </p>
               <div className="pl-3 space-y-1 text-xs">
                 <p>
-                  <span className="font-semibold">Antenatal:</span> Hiperemesis ({form.antenatal?.hiperemesis}), Perdarahan ({form.antenatal?.perdarahan}), Anemia ({form.antenatal?.anemia}), Infeksi ({form.antenatal?.penyakitInfeksi}), Pre-eklamsi ({form.antenatal?.preeklamsi}), Gangguan lain ({form.antenatal?.gangguanLain || "-"}). Periksa teratur: {form.antenatal?.periksaTeratur} oleh {form.antenatal?.diperiksaOleh || "-"}, Hasil: {form.antenatal?.hasilPeriksa || "-"}, Imunisasi: {form.antenatal?.imunisasiTt || "-"}, Obat hamil: {form.antenatal?.riwayatObatHamil || "-"}.
+                  <span className="font-semibold">Antenatal:</span> Hiperemesis
+                  ({form.antenatal?.hiperemesis}), Perdarahan (
+                  {form.antenatal?.perdarahan}), Anemia (
+                  {form.antenatal?.anemia}), Infeksi (
+                  {form.antenatal?.penyakitInfeksi}), Pre-eklamsi (
+                  {form.antenatal?.preeklamsi}), Gangguan lain (
+                  {form.antenatal?.gangguanLain || "-"}). Periksa teratur:{" "}
+                  {form.antenatal?.periksaTeratur} oleh{" "}
+                  {form.antenatal?.diperiksaOleh || "-"}, Hasil:{" "}
+                  {form.antenatal?.hasilPeriksa || "-"}, Imunisasi:{" "}
+                  {form.antenatal?.imunisasiTt || "-"}, Obat hamil:{" "}
+                  {form.antenatal?.riwayatObatHamil || "-"}.
                 </p>
                 <p>
-                  <span className="font-semibold">Masa Natal:</span> Usia kehamilan {form.natal?.usiaKehamilan || "-"}, Cara persalinan: {form.natal?.caraPersalinan || "-"}, Ditolong oleh: {form.natal?.ditolongOleh || "-"}, Keadaan lahir: {form.natal?.keadaanSaatLahir || "-"}, BB/PB/LK: {form.natal?.bbPbLkLahir || "-"}, Pengobatan: {form.natal?.pengobatanLahir || "-"}.
+                  <span className="font-semibold">Masa Natal:</span> Usia
+                  kehamilan {form.natal?.usiaKehamilan || "-"}, Cara persalinan:{" "}
+                  {form.natal?.caraPersalinan || "-"}, Ditolong oleh:{" "}
+                  {form.natal?.ditolongOleh || "-"}, Keadaan lahir:{" "}
+                  {form.natal?.keadaanSaatLahir || "-"}, BB/PB/LK:{" "}
+                  {form.natal?.bbPbLkLahir || "-"}, Pengobatan:{" "}
+                  {form.natal?.pengobatanLahir || "-"}.
                 </p>
                 <p>
-                  <span className="font-semibold">Neonatal:</span> Cacat kongenital ({form.neonatal?.cacatKongenital}), Ikterus ({form.neonatal?.ikterus}), Kejang ({form.neonatal?.kejang}), Paralisis ({form.neonatal?.paralisis}), Perdarahan ({form.neonatal?.perdarahan}), Trauma lahir ({form.neonatal?.traumaPersalinan}), Penurunan BB: {form.neonatal?.penurunanBb || "-"}, ASI/Minum: {form.neonatal?.pemberianMinumAsi || "-"}, Lain-lain: {form.neonatal?.lainLain || "-"}.
+                  <span className="font-semibold">Neonatal:</span> Cacat
+                  kongenital ({form.neonatal?.cacatKongenital}), Ikterus (
+                  {form.neonatal?.ikterus}), Kejang ({form.neonatal?.kejang}),
+                  Paralisis ({form.neonatal?.paralisis}), Perdarahan (
+                  {form.neonatal?.perdarahan}), Trauma lahir (
+                  {form.neonatal?.traumaPersalinan}), Penurunan BB:{" "}
+                  {form.neonatal?.penurunanBb || "-"}, ASI/Minum:{" "}
+                  {form.neonatal?.pemberianMinumAsi || "-"}, Lain-lain:{" "}
+                  {form.neonatal?.lainLain || "-"}.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
                 <p>
-                  <span className="font-semibold">b. Pertumbuhan &amp; Perkembangan:</span>{" "}
+                  <span className="font-semibold">
+                    b. Pertumbuhan &amp; Perkembangan:
+                  </span>{" "}
                   {form.riwayatTumbuhKembang || "-"}
                 </p>
                 <p>
-                  <span className="font-semibold">c. Penyakit Pernah Diderita:</span>{" "}
+                  <span className="font-semibold">
+                    c. Penyakit Pernah Diderita:
+                  </span>{" "}
                   {form.penyakitPernahDiderita || "-"}
                 </p>
                 <p>
-                  <span className="font-semibold">d. Pernah Dirawat di RS:</span>{" "}
+                  <span className="font-semibold">
+                    d. Pernah Dirawat di RS:
+                  </span>{" "}
                   {form.pernahDirawatRs || "-"}
                 </p>
                 <p>
@@ -323,25 +378,42 @@ export default function PengkajianResult() {
                   j. Kebiasaan Sehari-hari (Keadaan Sebelum Dirawat)
                 </p>
                 <p>
-                  <span className="font-semibold">1) Nutrisi:</span> ASI ({k.asiLama || "-"}, {k.asiWaktu || "-"}), Susu buatan ({k.susuBuatanJenis || "-"}, kesulitan: {k.susuKesulitan || "-"}), Makanan padat mulai {k.padatMulai || "-"} ({k.padatCara || "-"}), Vitamin ({k.vitaminJenis || "-"}), Frek makan: {k.frekuensiMakan || "-"}, Jenis/disenangi: {k.jenisMakanan || "-"}, Alergi: {k.alergiMakanan || "-"}, Kebiasaan makan: {k.kebiasaanMakan || "-"}, Minum: {k.jumlahMinum || "-"}.
+                  <span className="font-semibold">1) Nutrisi:</span> ASI (
+                  {k.asiLama || "-"}, {k.asiWaktu || "-"}), Susu buatan (
+                  {k.susuBuatanJenis || "-"}, kesulitan:{" "}
+                  {k.susuKesulitan || "-"}), Makanan padat mulai{" "}
+                  {k.padatMulai || "-"} ({k.padatCara || "-"}), Vitamin (
+                  {k.vitaminJenis || "-"}), Frek makan:{" "}
+                  {k.frekuensiMakan || "-"}, Jenis/disenangi:{" "}
+                  {k.jenisMakanan || "-"}, Alergi: {k.alergiMakanan || "-"},
+                  Kebiasaan makan: {k.kebiasaanMakan || "-"}, Minum:{" "}
+                  {k.jumlahMinum || "-"}.
                 </p>
                 <p>
                   <span className="font-semibold">2) Pola Tidur:</span>{" "}
-                  {k.lamaTidurSiangMalam || "-"} | Kebiasaan tidur: {k.kebiasaanMenjelangTidur || "-"}
+                  {k.lamaTidurSiangMalam || "-"} | Kebiasaan tidur:{" "}
+                  {k.kebiasaanMenjelangTidur || "-"}
                 </p>
                 <p>
                   <span className="font-semibold">3) Aktivitas / Bermain:</span>{" "}
                   {k.polaAktivitasBermain || "-"}
                 </p>
                 <p>
-                  <span className="font-semibold">4) Kebersihan Diri:</span> Mandi {k.mandiFrek || "-"} (bantuan: {k.mandiOleh || "-"}), Oral hygiene {k.oralFrek || "-"}, Cuci rambut &amp; pakaian: {k.cuciRambutFrek || "-"}.
+                  <span className="font-semibold">4) Kebersihan Diri:</span>{" "}
+                  Mandi {k.mandiFrek || "-"} (bantuan: {k.mandiOleh || "-"}),
+                  Oral hygiene {k.oralFrek || "-"}, Cuci rambut &amp; pakaian:{" "}
+                  {k.cuciRambutFrek || "-"}.
                 </p>
                 <p>
-                  <span className="font-semibold">5) Eliminasi:</span> BAB ({k.babFrek || "-"}, {k.babKonsistensi || "-"}, keluhan: {k.babKeluhan || "-"}), BAK ({k.bakFrek || "-"}).
+                  <span className="font-semibold">5) Eliminasi:</span> BAB (
+                  {k.babFrek || "-"}, {k.babKonsistensi || "-"}, keluhan:{" "}
+                  {k.babKeluhan || "-"}), BAK ({k.bakFrek || "-"}).
                 </p>
                 <p>
                   <span className="font-semibold">6) Kebiasaan Lain:</span>{" "}
-                  {k.kebiasaanLain || "-"} | <span className="font-semibold">7) Pola Asuh:</span> {k.polaAsuh || "-"}
+                  {k.kebiasaanLain || "-"} |{" "}
+                  <span className="font-semibold">7) Pola Asuh:</span>{" "}
+                  {k.polaAsuh || "-"}
                 </p>
               </div>
             </div>
@@ -352,43 +424,86 @@ export default function PengkajianResult() {
             <h3 className="font-bold">4. Riwayat Kesehatan Keluarga</h3>
             <div className="pl-3 space-y-2">
               <p>
-                <span className="font-semibold">a. Susunan Keluarga (Genogram):</span>{" "}
+                <span className="font-semibold">
+                  a. Susunan Keluarga (Genogram):
+                </span>{" "}
                 {form.susunanKeluargaGenogram || "-"}
               </p>
               <table className="w-full border-collapse border border-slate-800 text-xs">
                 <thead>
                   <tr className="bg-slate-100">
-                    <th className="border border-slate-800 p-1.5 text-left">Riwayat Penyakit</th>
-                    <th className="border border-slate-800 p-1.5 text-left">Ayah / Ibu</th>
-                    <th className="border border-slate-800 p-1.5 text-left">Saudara Kandung</th>
-                    <th className="border border-slate-800 p-1.5 text-left">Anggota Keluarga Lain</th>
+                    <th className="border border-slate-800 p-1.5 text-left">
+                      Riwayat Penyakit
+                    </th>
+                    <th className="border border-slate-800 p-1.5 text-left">
+                      Ayah / Ibu
+                    </th>
+                    <th className="border border-slate-800 p-1.5 text-left">
+                      Saudara Kandung
+                    </th>
+                    <th className="border border-slate-800 p-1.5 text-left">
+                      Anggota Keluarga Lain
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td className="border border-slate-800 p-1.5">1. Penyakit yang pernah diderita</td>
-                    <td className="border border-slate-800 p-1.5">{rk.pernahAyahIbu || "-"}</td>
-                    <td className="border border-slate-800 p-1.5">{rk.pernahSaudara || "-"}</td>
-                    <td className="border border-slate-800 p-1.5">{rk.pernahLain || "-"}</td>
+                    <td className="border border-slate-800 p-1.5">
+                      1. Penyakit yang pernah diderita
+                    </td>
+                    <td className="border border-slate-800 p-1.5">
+                      {rk.pernahAyahIbu || "-"}
+                    </td>
+                    <td className="border border-slate-800 p-1.5">
+                      {rk.pernahSaudara || "-"}
+                    </td>
+                    <td className="border border-slate-800 p-1.5">
+                      {rk.pernahLain || "-"}
+                    </td>
                   </tr>
                   <tr>
-                    <td className="border border-slate-800 p-1.5">2. Penyakit yang sedang diderita</td>
-                    <td className="border border-slate-800 p-1.5">{rk.sedangAyahIbu || "-"}</td>
-                    <td className="border border-slate-800 p-1.5">{rk.sedangSaudara || "-"}</td>
-                    <td className="border border-slate-800 p-1.5">{rk.sedangLain || "-"}</td>
+                    <td className="border border-slate-800 p-1.5">
+                      2. Penyakit yang sedang diderita
+                    </td>
+                    <td className="border border-slate-800 p-1.5">
+                      {rk.sedangAyahIbu || "-"}
+                    </td>
+                    <td className="border border-slate-800 p-1.5">
+                      {rk.sedangSaudara || "-"}
+                    </td>
+                    <td className="border border-slate-800 p-1.5">
+                      {rk.sedangLain || "-"}
+                    </td>
                   </tr>
                   <tr>
-                    <td className="border border-slate-800 p-1.5">3. Analisa faktor penyakit keturunan/menular</td>
-                    <td className="border border-slate-800 p-1.5">{rk.analisaAyahIbu || "-"}</td>
-                    <td className="border border-slate-800 p-1.5">{rk.analisaSaudara || "-"}</td>
-                    <td className="border border-slate-800 p-1.5">{rk.analisaLain || "-"}</td>
+                    <td className="border border-slate-800 p-1.5">
+                      3. Analisa faktor penyakit keturunan/menular
+                    </td>
+                    <td className="border border-slate-800 p-1.5">
+                      {rk.analisaAyahIbu || "-"}
+                    </td>
+                    <td className="border border-slate-800 p-1.5">
+                      {rk.analisaSaudara || "-"}
+                    </td>
+                    <td className="border border-slate-800 p-1.5">
+                      {rk.analisaLain || "-"}
+                    </td>
                   </tr>
                 </tbody>
               </table>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <p><span className="font-semibold">c. Coping keluarga:</span> {form.copingKeluarga || "-"}</p>
-                <p><span className="font-semibold">d. Sistem Nilai:</span> {form.sistemNilai || "-"}</p>
-                <p><span className="font-semibold">e. Spiritual:</span> {form.spiritual || "-"}</p>
+                <p>
+                  <span className="font-semibold">c. Coping keluarga:</span>{" "}
+                  {form.copingKeluarga || "-"}
+                </p>
+                <p>
+                  <span className="font-semibold">d. Sistem Nilai:</span>{" "}
+                  {form.sistemNilai || "-"}
+                </p>
+                <p>
+                  <span className="font-semibold">e. Spiritual:</span>{" "}
+                  {form.spiritual || "-"}
+                </p>
               </div>
             </div>
           </div>
@@ -397,10 +512,24 @@ export default function PengkajianResult() {
           <div className="space-y-1">
             <h3 className="font-bold">5. Riwayat Kesehatan Lingkungan</h3>
             <div className="pl-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-              <p><span className="font-semibold">a. Bahaya Kecelakaan (Rumah):</span> {form.bahayaRumah || "-"}</p>
-              <p><span className="font-semibold">Lingkungan Rumah:</span> {form.bahayaLingkungan || "-"}</p>
-              <p><span className="font-semibold">b. Polusi:</span> {form.polusiBahaya || "-"}</p>
-              <p><span className="font-semibold">c. Tempat Bermain:</span> {form.tempatBermain || "-"}</p>
+              <p>
+                <span className="font-semibold">
+                  a. Bahaya Kecelakaan (Rumah):
+                </span>{" "}
+                {form.bahayaRumah || "-"}
+              </p>
+              <p>
+                <span className="font-semibold">Lingkungan Rumah:</span>{" "}
+                {form.bahayaLingkungan || "-"}
+              </p>
+              <p>
+                <span className="font-semibold">b. Polusi:</span>{" "}
+                {form.polusiBahaya || "-"}
+              </p>
+              <p>
+                <span className="font-semibold">c. Tempat Bermain:</span>{" "}
+                {form.tempatBermain || "-"}
+              </p>
             </div>
           </div>
 
@@ -410,26 +539,51 @@ export default function PengkajianResult() {
             <div className="pl-3 space-y-1.5">
               <p className="font-semibold">a. Riwayat Penyakit Sekarang</p>
               <div className="pl-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                <p><span className="font-semibold">Tgl. mulai sakit:</span> {formatTanggalIndo(form.tglMulaiSakit)}</p>
-                <p><span className="font-semibold">Cara masuk / Pukul:</span> {form.caraMasukPukul || "-"} (Dikirim oleh: {form.dikirimOleh || "-"})</p>
-                <p className="sm:col-span-2"><span className="font-semibold">Keluhan utama:</span> {form.keluhanUtama || "-"}</p>
-                <p><span className="font-semibold">1) Terjadinya:</span> {form.terjadinya || "-"}</p>
-                <p><span className="font-semibold">2) Lamanya:</span> {form.lamanya || "-"}</p>
-                <p><span className="font-semibold">3) Faktor pencetus:</span> {form.faktorPencetus || "-"}</p>
-                <p><span className="font-semibold">4) Upaya mengurangi:</span> {form.upayaMengurangi || "-"}</p>
+                <p>
+                  <span className="font-semibold">Tgl. mulai sakit:</span>{" "}
+                  {formatTanggalIndo(form.tglMulaiSakit)}
+                </p>
+                <p>
+                  <span className="font-semibold">Cara masuk / Pukul:</span>{" "}
+                  {form.caraMasukPukul || "-"} (Dikirim oleh:{" "}
+                  {form.dikirimOleh || "-"})
+                </p>
+                <p className="sm:col-span-2">
+                  <span className="font-semibold">Keluhan utama:</span>{" "}
+                  {form.keluhanUtama || "-"}
+                </p>
+                <p>
+                  <span className="font-semibold">1) Terjadinya:</span>{" "}
+                  {form.terjadinya || "-"}
+                </p>
+                <p>
+                  <span className="font-semibold">2) Lamanya:</span>{" "}
+                  {form.lamanya || "-"}
+                </p>
+                <p>
+                  <span className="font-semibold">3) Faktor pencetus:</span>{" "}
+                  {form.faktorPencetus || "-"}
+                </p>
+                <p>
+                  <span className="font-semibold">4) Upaya mengurangi:</span>{" "}
+                  {form.upayaMengurangi || "-"}
+                </p>
               </div>
             </div>
 
             {/* Tabel 6.b Pengkajian Fisik Secara Fungsional (DS vs DO) */}
             <div className="pl-3 space-y-2">
-              <p className="font-semibold">b. Pengkajian Fisik Secara Fungsional</p>
+              <p className="font-semibold">
+                b. Pengkajian Fisik Secara Fungsional
+              </p>
               <table className="w-full border-collapse border border-slate-800 text-xs">
                 <thead>
                   <tr className="bg-slate-100">
                     <th className="border border-slate-800 p-2 text-center font-bold w-1/2">
                       DATA SUBYEKTIF
                       <span className="block font-normal text-[10px]">
-                        (Diisi keluhan klien atau keluarga saat ini / saat pengkajian)
+                        (Diisi keluhan klien atau keluarga saat ini / saat
+                        pengkajian)
                       </span>
                     </th>
                     <th className="border border-slate-800 p-2 text-center font-bold w-1/2">
@@ -445,31 +599,76 @@ export default function PengkajianResult() {
                     </td>
                     <td className="border border-slate-800 p-2.5 space-y-1">
                       <p className="font-bold">1) Data Klinik:</p>
-                      <p>a) Suhu: {f.suhu || "-"} | b) Nadi: {f.nadi || "-"}</p>
-                      <p>c) Pernafasan: {f.pernafasan || "-"} | d) Tek. Darah: {f.tekananDarah || "-"}</p>
+                      <p>
+                        a) Suhu: {f.suhu || "-"} | b) Nadi: {f.nadi || "-"}
+                      </p>
+                      <p>
+                        c) Pernafasan: {f.pernafasan || "-"} | d) Tek. Darah:{" "}
+                        {f.tekananDarah || "-"}
+                      </p>
                       <p>e) Kesadaran: {f.kesadaran || "-"}</p>
-                      <p>g) Lingk. Kepala: {f.lingkarKepala || "-"} | h) Lingk. Dada: {f.lingkarDada || "-"} | i) LILA: {f.lingkarLenganAtas || "-"}</p>
+                      <p>
+                        g) Lingk. Kepala: {f.lingkarKepala || "-"} | h) Lingk.
+                        Dada: {f.lingkarDada || "-"} | i) LILA:{" "}
+                        {f.lingkarLenganAtas || "-"}
+                      </p>
                     </td>
                   </tr>
 
                   {/* 2 - 9 Sistem */}
                   {[
-                    { label: "2) Nutrisi dan metabolisme", ds: f.dsNutrisi, do: f.doNutrisi },
-                    { label: "3) Respirasi / Sirkulasi", ds: f.dsRespirasi, do: f.doRespirasi },
-                    { label: "4) Eliminasi", ds: f.dsEliminasi, do: f.doEliminasi },
-                    { label: "5) Aktivitas / Latihan", ds: f.dsAktivitas, do: f.doAktivitas },
-                    { label: "6) Sensori persepsi", ds: f.dsSensori, do: f.doSensori },
-                    { label: "7) Konsep Diri", ds: f.dsKonsepDiri, do: f.doKonsepDiri },
-                    { label: "8) Tidur / Istirahat", ds: f.dsTidur, do: f.doTidur },
-                    { label: "9) Seksualitas / Reproduksi", ds: f.dsSeksualitas, do: f.doSeksualitas },
+                    {
+                      label: "2) Nutrisi dan metabolisme",
+                      ds: f.dsNutrisi,
+                      do: f.doNutrisi,
+                    },
+                    {
+                      label: "3) Respirasi / Sirkulasi",
+                      ds: f.dsRespirasi,
+                      do: f.doRespirasi,
+                    },
+                    {
+                      label: "4) Eliminasi",
+                      ds: f.dsEliminasi,
+                      do: f.doEliminasi,
+                    },
+                    {
+                      label: "5) Aktivitas / Latihan",
+                      ds: f.dsAktivitas,
+                      do: f.doAktivitas,
+                    },
+                    {
+                      label: "6) Sensori persepsi",
+                      ds: f.dsSensori,
+                      do: f.doSensori,
+                    },
+                    {
+                      label: "7) Konsep Diri",
+                      ds: f.dsKonsepDiri,
+                      do: f.doKonsepDiri,
+                    },
+                    {
+                      label: "8) Tidur / Istirahat",
+                      ds: f.dsTidur,
+                      do: f.doTidur,
+                    },
+                    {
+                      label: "9) Seksualitas / Reproduksi",
+                      ds: f.dsSeksualitas,
+                      do: f.doSeksualitas,
+                    },
                   ].map((item) => (
                     <tr key={item.label} className="align-top">
                       <td className="border border-slate-800 p-2.5 whitespace-pre-line">
-                        <span className="font-bold block mb-1">{item.label}</span>
+                        <span className="font-bold block mb-1">
+                          {item.label}
+                        </span>
                         {item.ds || "-"}
                       </td>
                       <td className="border border-slate-800 p-2.5 whitespace-pre-line">
-                        <span className="font-bold block mb-1">{item.label}</span>
+                        <span className="font-bold block mb-1">
+                          {item.label}
+                        </span>
                         {item.do || "-"}
                       </td>
                     </tr>
@@ -482,15 +681,29 @@ export default function PengkajianResult() {
             <div className="pl-3 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
               <div>
                 <p className="font-semibold">c. Dampak Hospitalisasi</p>
-                <p className="pl-3">1) Pada Anak : {form.dampakHospitalisasiAnak || "-"}</p>
-                <p className="pl-3">2) Pada Keluarga : {form.dampakHospitalisasiKeluarga || "-"}</p>
+                <p className="pl-3">
+                  1) Pada Anak : {form.dampakHospitalisasiAnak || "-"}
+                </p>
+                <p className="pl-3">
+                  2) Pada Keluarga : {form.dampakHospitalisasiKeluarga || "-"}
+                </p>
               </div>
               <div>
-                <p className="font-semibold">d. Tingkat Perkembangan Saat Ini</p>
-                <p className="pl-3">1) Motorik kasar : {form.perkembanganMotorikKasar || "-"}</p>
-                <p className="pl-3">2) Motorik halus : {form.perkembanganMotorikHalus || "-"}</p>
-                <p className="pl-3">3) Bahasa : {form.perkembanganBahasa || "-"}</p>
-                <p className="pl-3">4) Sosialisasi : {form.perkembanganSosialisasi || "-"}</p>
+                <p className="font-semibold">
+                  d. Tingkat Perkembangan Saat Ini
+                </p>
+                <p className="pl-3">
+                  1) Motorik kasar : {form.perkembanganMotorikKasar || "-"}
+                </p>
+                <p className="pl-3">
+                  2) Motorik halus : {form.perkembanganMotorikHalus || "-"}
+                </p>
+                <p className="pl-3">
+                  3) Bahasa : {form.perkembanganBahasa || "-"}
+                </p>
+                <p className="pl-3">
+                  4) Sosialisasi : {form.perkembanganSosialisasi || "-"}
+                </p>
               </div>
             </div>
           </div>
@@ -512,9 +725,25 @@ export default function PengkajianResult() {
           </div>
         </div>
 
-        {/* Blok Tanda Tangan Mahasiswa */}
+        {/* Blok Hak Cipta & Tanda Tangan Mahasiswa */}
         {mahasiswa?.isMahasiswa && (
-          <div className="mt-10 flex justify-end">
+          <div className="mt-10 flex justify-between items-end">
+            {/* Bagian Kiri: Logo & Hak Cipta */}
+            <div className="flex items-center gap-3 text-xs text-gray-600">
+              <img
+                src="/akper.png"
+                alt="Logo Akper Berkala Widya Husada"
+                className="w-12 h-12 object-contain"
+              />
+              <div>
+                <p className="font-semibold text-gray-800">
+                  &copy; {new Date().getFullYear()} Hak Cipta
+                </p>
+                <p>Akper Berkala Widya Husada</p>
+              </div>
+            </div>
+
+            {/* Bagian Kanan: Tanda Tangan Mahasiswa */}
             <div className="w-64 text-center text-sm">
               <p>
                 {mahasiswa.ruang || form.ruang || "Ruang Perawatan"},{" "}

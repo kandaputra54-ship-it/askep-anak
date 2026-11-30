@@ -86,7 +86,8 @@ export default function DataFokusResult() {
           Belum Ada Data Fokus Tersimpan
         </h2>
         <p className="text-sm text-slate-500 mt-1 mb-6">
-          Silakan isi formulir Data Fokus (Cp.1.A) terlebih dahulu untuk melihat pratinjau cetak atau mengirim via WhatsApp.
+          Silakan isi formulir Data Fokus (Cp.1.A) terlebih dahulu untuk melihat
+          pratinjau cetak atau mengirim via WhatsApp.
         </p>
         <Link
           href="/data-fokus"
@@ -227,9 +228,25 @@ export default function DataFokusResult() {
           </table>
         </div>
 
-        {/* Blok Tanda Tangan Mahasiswa */}
+        {/* Blok Hak Cipta & Tanda Tangan Mahasiswa */}
         {mahasiswa?.isMahasiswa && (
-          <div className="mt-10 flex justify-end">
+          <div className="mt-10 flex justify-between items-end">
+            {/* Bagian Kiri: Logo & Hak Cipta */}
+            <div className="flex items-center gap-3 text-xs text-slate-600">
+              <img
+                src="/akper.png"
+                alt="Logo Akper Berkala Widya Husada"
+                className="w-12 h-12 object-contain shrink-0"
+              />
+              <div>
+                <p className="font-semibold text-slate-800">
+                  &copy; {new Date().getFullYear()} Hak Cipta
+                </p>
+                <p>Akper Berkala Widya Husada</p>
+              </div>
+            </div>
+
+            {/* Bagian Kanan: Tanda Tangan Mahasiswa */}
             <div className="w-64 text-center text-sm">
               <p>
                 {mahasiswa.ruang || "Ruang Perawatan"},{" "}

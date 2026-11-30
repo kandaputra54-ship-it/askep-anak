@@ -10,6 +10,7 @@ import {
   FileWarning,
 } from "lucide-react";
 import WhatsAppModal from "@/components/shared/WhatsAppModal";
+import FooterTandaTangan from "@/components/FooterTandaTangan";
 
 const STORAGE_KEY = "askep_anak_pelaksanaan";
 
@@ -101,7 +102,8 @@ export default function PelaksanaanResult() {
           Belum Ada Catatan Keperawatan Tersimpan
         </h2>
         <p className="text-sm text-slate-500 mt-1 mb-6">
-          Silakan isi formulir Pelaksanaan (Catatan Keperawatan) terlebih dahulu untuk melihat pratinjau cetak atau mengirim via WhatsApp.
+          Silakan isi formulir Pelaksanaan (Catatan Keperawatan) terlebih dahulu
+          untuk melihat pratinjau cetak atau mengirim via WhatsApp.
         </p>
         <Link
           href="/pelaksanaan"
@@ -259,23 +261,10 @@ export default function PelaksanaanResult() {
           </table>
         </div>
 
-        {/* Blok Tanda Tangan Mahasiswa */}
-        {mahasiswa?.isMahasiswa && (
-          <div className="mt-10 flex justify-end">
-            <div className="w-64 text-center text-sm">
-              <p>
-                {mahasiswa.ruang || "Ruang Perawatan"},{" "}
-                {formatTanggalIndo(mahasiswa.tgl)}
-              </p>
-              <p className="mt-1">Mahasiswa Praktikan,</p>
-              <div className="h-16" />
-              <p className="font-bold underline">
-                {mahasiswa.namaMhs || "(....................................)"}
-              </p>
-              <p className="text-xs mt-0.5">NIM. {mahasiswa.nim || "-"}</p>
-            </div>
-          </div>
-        )}
+        <FooterTandaTangan
+          mahasiswa={mahasiswa}
+          formatTanggalIndo={formatTanggalIndo}
+        />
       </div>
 
       {/* WhatsApp Modal */}
